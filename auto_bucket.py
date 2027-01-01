@@ -250,6 +250,17 @@ with middle_col:
                 })
             )
 
+            # Build the lookup dict explicitly so duplicate-index quirks can't sneak past
+            guest_data_dict = {}
+            for room_num, row in grouped_df.iterrows():
+                guest_data_dict[int(room_num)] = {
+                    'Guest_Name': row['Guest_Name'],
+                    'Rate': row['Rate'],
+                }
+
+            # Report both unique rooms matched and total guest/folio rows parsed
+            st.info(f"Loaded **{len(guest_data_dict)}** unique rooms (**{len(df)}** total guest rows).")
+
             # Convert to the final {room_int: {'Guest_Name': ..., 'Rate': ...}} lookup dict
             guest_data_dict = grouped_df.to_dict('index')
 
