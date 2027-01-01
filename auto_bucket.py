@@ -210,22 +210,55 @@ with middle_col:
                 st.dataframe(df)
                 
             # === DATA CLEANING AND PROCESSING (Now safely inside the try block!) ===
-            
+
             # Fill any NaN/blank values in 'Room_Raw' with a placeholder string ('0-')
             df['Room_Raw'] = df['Room_Raw'].fillna('0-').astype(str)
-    
-            # Extract the room number (before the dash)
+
+            # Extract the room number (before the dash, e.g., '107-A' -> '107')
             df['Room_Number'] = df['Room_Raw'].str.split('-').str[0]
-    
-            # Convert to integer
+
+            # Convert extracted room numbers to integers for matching against worksheet rows
             df['Room_Number'] = df['Room_Number'].astype(int)
-    
-            # Remove any placeholder rows added where Room_Number is 0
+
+            # Remove placeholder rows created from blank/NaN room entries
             df.drop(df[df['Room_Number'] == 0].index, inplace=True)
-            
-            # Clean the Rate column: remove '$' and convert to float
+
+            # Clean the Rate column: strip '$', normalize empty strings, and cast to float
             df['Rate'] = df['Rate_Raw'].astype(str).str.strip('$').replace('', '0.0').astype(float)
-            df.dropna(subset=['Room_Number'], inplace=True) 
+
+            # Drop any rows where Room_Number ended up missing after parsing
+            df.dropna(subset=['Room_Number'], inplace=True)
+
+            # Normalize Guest_Name to stripped strings so joining duplicates won't choke on NaN
+            df['Guest_Name'] = df['Guest_Name'].fillna('').astype(str).str.strip()
+
+            # Normalize raw room labels once for suffix checking
+            room_raw = df['Room_Raw'].str.strip().str.upper()
+
+            # Rank '-A' and unsuffixed rooms (0) ahead of '-B'/'-C' folios (1) so primary rates win
+            df['_rank'] = room_raw.apply(lambda r: 0 if r.endswith('-A') or '-' not in r else 1)
+
+            # Sort deterministically by room and folio rank, then collapse duplicate rooms into one row
+            grouped_df = (
+                df.sort_values(['Room_Number', '_rank'])
+                .groupby('Room_Number', as_index=True)
+                .agg({
+                    # Deduplicate while preserving order so identical names aren't repeated
+                    'Guest_Name': lambda names: ' / '.join(dict.fromkeys(n for n in names if n)),
+                    # Pull the folio rate from the highest-priority row ('-A' or plain room)
+                    'Rate': 'first',
+                })
+            )
+
+            # Convert to the final {room_int: {'Guest_Name': ..., 'Rate': ...}} lookup dict
+            guest_data_dict = grouped_df.to_dict('index')
+
+            # Report both unique rooms matched and total guest/folio rows parsed
+            st.info(f"Loaded **{len(guest_data_dict)}** unique rooms (**{len(df)}** total guest rows).")
+
+            # Build the dictionary (guaranteed unique index now!)
+            guest_data_dict = grouped_df.to_dict('index')
+            st.info(f"Loaded **{len(guest_data_dict)}** unique rooms (**{len(df)}** total guest rows).")
     
             # Build the dictionary
             guest_data_dict = df.set_index('Room_Number')[['Guest_Name', 'Rate']].to_dict('index')
