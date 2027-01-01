@@ -34,11 +34,11 @@ with middle_col:
     </svg>
     """, unsafe_allow_html=True)
    st.markdown(
-    "<h2 class='center' style='color:rgb(70, 130, 255);'>"
-    "An <span style='color:#ffffff;'>EsteStyle</span> Streamlit Page<br>"
-    "Where Python Wiz Meets Data Biz!"
-    "</h2>",
-    unsafe_allow_html=True,
+        "<h2 class='center' style='color:rgb(70, 130, 255);'>"
+        "An <span style='color:#ffffff;'>EsteStyle</span> Streamlit Page<br>"
+        "Where Python Wiz Meets Data Biz!"
+        "</h2>",
+        unsafe_allow_html=True,
     )
     st.markdown("<h3 class='center' style='color: rgb(135, 206, 250);'>🏨 Originally created for Best Western at Firestone 🛎️</h3>", unsafe_allow_html=True)
     st.markdown("<h3 class='center' style='color: rgb(135, 206, 250);'>🤖 By Esteban C Loetz 📟</h3>", unsafe_allow_html=True)
