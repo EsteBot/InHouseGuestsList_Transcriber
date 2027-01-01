@@ -29,14 +29,14 @@ with middle_col:
     st.write("")
     st.markdown("""
     ### 📋 Steps to Export Guest List:
-    1. Open the '**Front Office**' user tab
-    2. Select '**Reports**' from the top navigation bar
-    3. Click '**Front Office**' tab that appears
-    4. Hover over '**Reports**' (Bar Graph Icon) at right of screen
-    5. Select '**In House Guest**' from dropdown menu
-    6. Click '**Refresh**' button
-    7. Click '**Export**' button
-    8. Select '**Excel**'
+1. Open the '**Front Office**' user tab
+2. Select '**Reports**' from the top navigation bar
+3. Click '**Front Office**' tab that appears
+4. Hover over '**Reports**' (Bar Graph Icon) at right of screen
+5. Select '**In House Guest**' from dropdown menu
+6. Click '**Refresh**' button
+7. Click '**Export**' button
+8. Select '**Excel**'
     
     #### 📁 An '**In_House_Guests**' file will be created in your Downloads folder.
     #### 🔄 Use this file as input for the transcription automation below.
@@ -57,7 +57,7 @@ def apply_excel_formatting(ws, guest_data_dict):
 
     # Set column widths
     col_widths = {
-        'A': 7, 'B': 31, 'C': 10, 'D': 5, 'E': 5,'F': 3, 
+        'A': 7, 'B': 31, 'C': 10, 'D': 5, 'E': 5, 'F': 3,
         'G': 7, 'H': 31, 'I': 10, 'J': 5, 'K': 5
     }
     for col, width in col_widths.items():
@@ -103,7 +103,7 @@ def apply_excel_formatting(ws, guest_data_dict):
     room_numbers_col_1 = [105, 106, 107, 108, 109, 110, 111, 112, 114, 115,
                           201, 202, 203, 204, 205, 206, 207, 208, 209, 210,
                           211, 212, 214, 215, 216, 217, 218, 219, 220, 221]
-    # Room numbers for column H (Right side)
+    # Room numbers for column G (Right side)
     room_numbers_col_8 = [222, 223, 224, 225, 226,
                           301, 302, 303, 304, 305, 306, 307, 308, 309, 310,
                           311, 312, 314, 315, 316, 317, 318, 319, 320,
@@ -125,15 +125,15 @@ def apply_excel_formatting(ws, guest_data_dict):
         room_to_match_col_1 = ws.cell(row=row_idx, column=1).value
         if room_to_match_col_1 in guest_data_dict:
             guest_info = guest_data_dict[room_to_match_col_1]
-            ws.cell(row=row_idx, column=2, value=guest_info['Guest_Name']) # Col B (Name)
-            ws.cell(row=row_idx, column=3, value=guest_info['Rate'])       # Col C (Rate)
+            ws.cell(row=row_idx, column=2, value=guest_info['Guest_Name'])  # Col B (Name)
+            ws.cell(row=row_idx, column=3, value=guest_info['Rate'])        # Col C (Rate)
 
-        # Column H (Room numbers, starting in row 3)
+        # Column G (Room numbers, starting in row 3)
         room_to_match_col_7 = ws.cell(row=row_idx, column=7).value
         if room_to_match_col_7 in guest_data_dict:
             guest_info = guest_data_dict[room_to_match_col_7]
-            ws.cell(row=row_idx, column=8, value=guest_info['Guest_Name']) # Col H (Name)
-            ws.cell(row=row_idx, column=9, value=guest_info['Rate'])      # Col I (Rate)
+            ws.cell(row=row_idx, column=8, value=guest_info['Guest_Name'])  # Col H (Name)
+            ws.cell(row=row_idx, column=9, value=guest_info['Rate'])        # Col I (Rate)
 
     return ws
 
@@ -166,7 +166,6 @@ with middle_col:
     # ==========================================
     # BLOCK B: MAIN PROCESSING LOGIC (For Everyone!)
     # ==========================================
-    # Shifted left so it runs INDEPENDENTLY of the debug URL parameter check!
     if uploaded_file is not None:
         try:
             # 1. Read everything as strings to prevent Pandas from making assumptions
@@ -260,20 +259,6 @@ with middle_col:
 
             # Report both unique rooms matched and total guest/folio rows parsed
             st.info(f"Loaded **{len(guest_data_dict)}** unique rooms (**{len(df)}** total guest rows).")
-
-            # Convert to the final {room_int: {'Guest_Name': ..., 'Rate': ...}} lookup dict
-            guest_data_dict = grouped_df.to_dict('index')
-
-            # Report both unique rooms matched and total guest/folio rows parsed
-            st.info(f"Loaded **{len(guest_data_dict)}** unique rooms (**{len(df)}** total guest rows).")
-
-            # Build the dictionary (guaranteed unique index now!)
-            guest_data_dict = grouped_df.to_dict('index')
-            st.info(f"Loaded **{len(guest_data_dict)}** unique rooms (**{len(df)}** total guest rows).")
-    
-            # Build the dictionary
-            guest_data_dict = df.set_index('Room_Number')[['Guest_Name', 'Rate']].to_dict('index')
-            st.info(f"Loaded **{len(guest_data_dict)}** guest records.")
     
             # CREATE AND POPULATE NEW WORKBOOK
             new_wb = Workbook()
@@ -308,4 +293,3 @@ with middle_col:
 
     else:
         st.info("Awaiting file upload... Once uploaded, your new file will be ready for download below.")
-
