@@ -33,9 +33,19 @@ with middle_col:
         <path fill="#ffffff" d="M753 745v40h16v-80h-16zm-63 8.5v31.6l7.5-.3 7.6-.3.1-31 .2-31-7.7-.3-7.7-.3zm31.4-17.2c-.2.7-.3 11.8-.2 24.7l.3 23.5 7.8.3 7.7.3V735h-7.5c-5.2 0-7.7.4-8.1 1.3m-60.1 14.4-3.3.4V785h16l-.2-17.3-.3-17.2-4.5-.1c-2.5-.1-6 .1-7.7.3Z"/>
     </svg>
     """, unsafe_allow_html=True)
+    st.markdown("""
+    <style>
+    .center {
+        display: block;
+        text-align: center;
+        line-height: 1.3;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
     st.markdown(
         "<h2 class='center' style='color:rgb(70, 130, 255);'>"
-        "An <span style='color:#ffffff;'>EsteStyle</span> Streamlit Page<br>"
+        "An <span style='color:#ffffff; white-space:nowrap;'>EsteStyle</span> Streamlit Page<br>"
         "Where Python Wiz Meets Data Biz!"
         "</h2>",
         unsafe_allow_html=True,
