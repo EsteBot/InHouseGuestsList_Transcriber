@@ -22,7 +22,7 @@ with middle_col:
     <style>
     .personal-logo {
         width: 300px;
-        height: 300px;
+        height: 220px;
         display: block;
         margin: 0 auto;
     }
